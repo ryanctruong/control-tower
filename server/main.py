@@ -4,4 +4,4 @@ import src.get_gcp_data as gcp_data
 
 if __name__ == "__main__":
     website_data.run_queries(config.DATABASE_URL)
-    # gcp_data.run_queries(config.GCP_PROJECT_ID)
+    gcp_data.run_queries(config.GCP_PROJECT_ID, config.GCP_BILLING_TABLE)
