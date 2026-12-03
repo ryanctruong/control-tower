@@ -32,4 +32,3 @@ def run_queries(project_id, billing_table):
             for row in rows
         ],
     )
-    print("Exported costs can be delayed and may change as billing data arrives.")
