@@ -1,11 +1,7 @@
-import os
-from pathlib import Path
-
-from dotenv import load_dotenv
+import config
 import src.get_website_data as website_data
+import src.get_gcp_data as gcp_data
 
 if __name__ == "__main__":
-    server_dir = Path(__file__).resolve().parent
-    load_dotenv(server_dir / ".env")
-
-    website_data.run_queries(os.environ["DATABASE_URL"])
+    website_data.run_queries(config.DATABASE_URL)
+    # gcp_data.run_queries(config.GCP_PROJECT_ID)
