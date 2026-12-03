@@ -1,6 +1,4 @@
-import os
 from pathlib import Path
-from dotenv import load_dotenv
 import psycopg
 
 def print_table(title, columns, rows):
@@ -24,10 +22,8 @@ def print_table(title, columns, rows):
         print_row(row)
     print(border)
 
-def run_queries():
+def run_queries(conn_string):
     server_dir = Path(__file__).resolve().parent.parent
-    load_dotenv(server_dir / ".env")
-    conn_string = os.environ["DATABASE_URL"]
 
     with psycopg.connect(conn_string) as conn:
         with conn.cursor() as cur:
