@@ -35,8 +35,6 @@ with psycopg.connect(conn_string) as conn:
 
         queries = [
             ("Total site visits", "total_site_visits.sql"),
-            ("Average session duration", "average_session.sql"),
-            ("Return visits", "return_visits.sql"),
             ("Popular pages", "popular_page.sql"),
             ("Daily traffic", "daily_trafic.sql"),
             ("Traffic sources", "traffic_type.sql"),
