@@ -21,7 +21,7 @@ def run_queries(conn_string):
             ]
 
             for title, filename in queries:
-                with open(server_dir / "queries" / filename) as file:
+                with open(server_dir / "queries" / "website" / filename) as file:
                     cur.execute(file.read())
 
                 print_table(

@@ -13,7 +13,7 @@ def run_queries(project_id, billing_table):
     table_id = f"{dataset_id}.{billing_table}"
     server_dir = Path(__file__).resolve().parent.parent
 
-    with open(server_dir / "queries" / "gcp_costs_by_service.sql") as file:
+    with open(server_dir / "queries" / "gcp" / "gcp_costs_by_service.sql") as file:
         query = file.read().format(table_id=table_id)
 
     job_config = bigquery.QueryJobConfig(query_parameters=[
