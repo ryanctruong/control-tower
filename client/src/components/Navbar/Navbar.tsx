@@ -1,12 +1,11 @@
 import { NavLink } from "@ryanctruong/ui"
-import { Home, Cloud, PersonRunning, HatGlasses, UserKey } from "lucide-react";
+import { Home, Cloud, ChartNoAxesColumn, UserKey } from "lucide-react";
 
 const Navbar = () => {
     const navLinks = [
         { href: "/", label: "Overview", lucideIcon: Home },
-        { href: "/gcp-costs", label: "GCP Costs", lucideIcon: Cloud },
-        { href: "/personal-website", label: "Personal Website", lucideIcon: PersonRunning },
-        { href: "/ghostbuster", label: "Ghostbuster", lucideIcon: HatGlasses }
+        { href: "/projects", label: "Project Analytics", lucideIcon: ChartNoAxesColumn },
+        { href: "/gcp-costs", label: "Cloud & Costs", lucideIcon: Cloud },
     ];
 
     return (
