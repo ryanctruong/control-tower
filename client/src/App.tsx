@@ -1,10 +1,12 @@
-import { Button } from "@ryanctruong/ui";
+import Navbar from "./components/Navbar/Navbar";
 
 const App = () => {
     return (
         <>
-            <p className="text-red-500">Hello World</p>
-            <Button>Click Me</Button>
+            <Navbar />
+            <div className="min-h-screen flex justify-center items-center">
+                <p className="text-red-500">Hello World</p>
+            </div>
         </>
     )
 }
