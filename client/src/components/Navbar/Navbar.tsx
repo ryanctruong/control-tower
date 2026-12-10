@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { NavLink } from "@ryanctruong/ui"
 import { Home, Cloud, ChartNoAxesColumn, UserKey } from "lucide-react";
 
@@ -7,6 +8,12 @@ const Navbar = () => {
         { href: "/projects", label: "Project Analytics", lucideIcon: ChartNoAxesColumn },
         { href: "/gcp-costs", label: "Cloud & Costs", lucideIcon: Cloud },
     ];
+    const [activeHref, setActiveHref] = useState(() => {
+        const pathname = window.location.pathname;
+        return navLinks.some(({ href }) => href === pathname) || pathname === "/login"
+            ? pathname
+            : "/";
+    });
 
     return (
         <>
@@ -15,15 +22,19 @@ const Navbar = () => {
                 <div className="relative mx-auto w-full max-w-6xl py-2 flex justify-between">
                     <div className="flex flex-col gap-1 lg:flex-row lg:gap-2">
                         {navLinks.map(({ href, label, lucideIcon }) => (
-                            <NavLink key={href} href={href}
-                                active={false} variant="primary" label={label} lucideIcon={lucideIcon}
-                            />
+                            <div key={href} onClick={() => setActiveHref(href)}>
+                                <NavLink href={href} active={activeHref === href}
+                                    variant="primary" label={label} lucideIcon={lucideIcon}
+                                />
+                            </div>
                         ))}
                     </div>
                     <div className="flex flex-col gap-1 lg:flex-row lg:gap-2">
-                        <NavLink key="/login" href="/login"
-                            active={false} variant="primary" label="Login" lucideIcon={UserKey}
-                        />
+                        <div onClick={() => setActiveHref("/login")}>
+                            <NavLink href="/login" active={activeHref === "/login"}
+                                variant="primary" label="Login" lucideIcon={UserKey}
+                            />
+                        </div>
                     </div>
                 </div>
             </nav >
