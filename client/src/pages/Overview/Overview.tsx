@@ -2,6 +2,7 @@ import Box from "../../components/Box";
 import Metrics from "./components/Metrics"
 import Traffic from "./components/Traffic";
 import Health from "./components/Health";
+import Activity from "./components/Activity";
 import { Cloud } from "lucide-react";
 
 const Overview = () => {
@@ -17,6 +18,7 @@ const Overview = () => {
             <div className="w-full max-w-6xl">
                 <div className="grid grid-cols-3 gap-4">
                     <Health />
+                    <Activity />
                 </div>
             </div>
         </div>
