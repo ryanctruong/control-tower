@@ -6,17 +6,17 @@ import Cloud from "./pages/Cloud/Cloud";
 
 const App = () => {
     return (
-        <>
+        <div className="flex min-h-screen flex-col md:flex-row">
             <Navbar />
-            <div className="flex flex-1 flex-col gap-8 px-4 pt-4 items-center overflow-clip">
+            <main className="flex min-w-0 flex-1 flex-col items-center gap-8 overflow-clip px-4 pt-4">
                 <Routes>
                     <Route path="/" element={<Overview />} />
                     <Route path="/projects" element={<Project />} />
                     <Route path="/gcp-costs" element={<Cloud />} />
                     <Route path="*" element={<p>Page not found</p>} />
                 </Routes>
-            </div>
-        </>
+            </main>
+        </div>
     )
 }
 
