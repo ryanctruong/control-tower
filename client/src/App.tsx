@@ -8,12 +8,14 @@ const App = () => {
     return (
         <>
             <Navbar />
-            <Routes>
-                <Route path="/" element={<Overview />} />
-                <Route path="/projects" element={<Project />} />
-                <Route path="/gcp-costs" element={<Cloud />} />
-                <Route path="*" element={<p>Page not found</p>} />
-            </Routes>
+            <div className="flex flex-1 flex-col gap-8 px-4 pt-4 items-center overflow-clip">
+                <Routes>
+                    <Route path="/" element={<Overview />} />
+                    <Route path="/projects" element={<Project />} />
+                    <Route path="/gcp-costs" element={<Cloud />} />
+                    <Route path="*" element={<p>Page not found</p>} />
+                </Routes>
+            </div>
         </>
     )
 }
