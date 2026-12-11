@@ -1,5 +1,5 @@
 import { Home, Cloud, ChartNoAxesColumn, UserKey } from "lucide-react";
-import NavigationLink from "../NavigationLink/NavigationLink";
+import NavigationLink from "./NavigationLink";
 
 const Navbar = () => {
     const navLinks = [
