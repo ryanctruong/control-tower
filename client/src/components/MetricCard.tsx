@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
+import Box from "../components/Box";
 
-type MetricCardProps = {
+type TrafficProps = {
     label: string;
     value: string;
     change?: string;
@@ -9,16 +10,13 @@ type MetricCardProps = {
     budget?: { limit: number; spent: number };
 };
 
-const MetricCard = ({ label, value, change, detail, icon: Icon, budget }: MetricCardProps) => {
+const Traffic = ({ label, value, change, detail, icon: Icon, budget }: TrafficProps) => {
     return (
-        <article
-            className="flex min-w-0 flex-col rounded-2xl border border-foam-green bg-white/70 px-4 py-3 sm:px-5"
+        <Box
+            label={label}
+            icon={Icon}
+            className="px-4 py-3 sm:px-5"
         >
-            <div className="flex items-start justify-between gap-3">
-                <h2 className="min-w-0 text-sm font-medium leading-5 text-stone-600">{label}</h2>
-                <Icon className="mt-0.5 h-4 w-4 shrink-0 text-forest-green/60" aria-hidden="true" />
-            </div>
-
             <p className="mt-1.5 text-3xl font-semibold tracking-tight text-forest-green tabular-nums">{value}</p>
 
             <div className="mt-2 flex min-h-14 flex-col justify-end border-t border-foam-green/70 pt-2">
@@ -47,8 +45,8 @@ const MetricCard = ({ label, value, change, detail, icon: Icon, budget }: Metric
                 )}
                 <p className="mt-1.5 text-xs text-stone-600">{detail}</p>
             </div>
-        </article>
+        </Box>
     );
 };
 
-export default MetricCard;
+export default Traffic;
