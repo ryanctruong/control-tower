@@ -4,8 +4,9 @@ import { ChartGantt } from "lucide-react";
 const trafficMetrics = [
     { label: "Page Views", value: "Value", change: "Change %" },
     { label: "Unique Visitors", value: "Value", change: "Change %" },
-    { label: "Bounce Rate", value: "Value", change: "Change %" },
+    { label: "Daily Traffic", value: "Value", change: "Change %" },
     { label: "Conversion Rate", value: "Value", change: "Change %" },
+    { label: "Bounce Rate", value: "Value", change: "Change %" },
 ];
 
 const Traffic = () => {
