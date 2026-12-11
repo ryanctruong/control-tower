@@ -1,6 +1,7 @@
 import Box from "../../components/Box";
 import Metrics from "./components/Metrics"
 import Traffic from "./components/Traffic";
+import Health from "./components/Health";
 import { Cloud } from "lucide-react";
 
 const Overview = () => {
@@ -11,6 +12,11 @@ const Overview = () => {
                 <div className="grid grid-cols-1 md:grid-cols-[7fr_3fr] gap-4">
                     <Box label="Cloud & AI Spending" icon={Cloud} className="p-4 sm:px-5"></Box>
                     <Traffic />
+                </div>
+            </div>
+            <div className="w-full max-w-6xl">
+                <div className="grid grid-cols-3 gap-4">
+                    <Health />
                 </div>
             </div>
         </div>
