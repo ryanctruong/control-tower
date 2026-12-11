@@ -1,7 +1,9 @@
+import Metrics from "./components/Metrics/Metrics"
+
 const Overview = () => {
     return (
-        <div>
-            Overview Page
+        <div className="w-full max-w-6xl">
+            <Metrics />
         </div>
     )
 }
