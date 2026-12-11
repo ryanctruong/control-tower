@@ -1,4 +1,4 @@
-import Metrics from "./components/Metrics/Metrics"
+import Metrics from "./components/Metrics"
 
 const Overview = () => {
     return (

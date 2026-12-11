@@ -1,5 +1,5 @@
 import { Cloud, Sparkles, Target, Users } from "lucide-react";
-import MetricCard from "../../../../components/MetricCard";
+import MetricCard from "../../../components/MetricCard";
 
 type Metric = {
     label: string;
