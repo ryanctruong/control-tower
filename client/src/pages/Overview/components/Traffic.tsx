@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { ChartGantt } from "lucide-react";
 
 import Box from "../../../components/Box";
+import Pill from "../../../components/Pill";
 
 import { getPwebTraffic } from "../../../api/pweb";
 import type { PwebTraffic } from "../../../data/pweb";
@@ -18,8 +19,8 @@ const Traffic = () => {
     }, []);
 
     const calculateChange = (current: number | null, previous: number | null) => {
-        if (current === null || previous === null || previous === 0) return "N/A";
-        return (((current - previous) / previous) * 100).toFixed(2);
+        if (current === null || previous === null || previous === 0) return null;
+        return ((current - previous) / previous) * 100;
     };
 
     const trafficMetrics = trafficData
@@ -61,7 +62,7 @@ const Traffic = () => {
             icon={ChartGantt}
             className="p-4 sm:px-5"
         >
-            <table className="mt-2 w-full table-fixed text-sm">
+            <table className="mt-2 w-full text-sm">
                 <caption className="sr-only">Traffic metrics and percentage changes</caption>
                 <thead className="sr-only">
                     <tr>
@@ -79,8 +80,8 @@ const Traffic = () => {
                             <td className="w-1/4 wrap-break-word py-3 pr-2 text-right font-medium text-forest-green tabular-nums">
                                 {value}
                             </td>
-                            <td className="w-1/4 wrap-break-word py-3 text-right text-xs text-stone-500 tabular-nums">
-                                {change}
+                            <td className="py-3 text-right">
+                                <Pill change={change} />
                             </td>
                         </tr>
                     ))}
