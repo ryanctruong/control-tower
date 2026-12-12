@@ -1,15 +1,60 @@
-import Box from "../../../components/Box";
+import { useState, useEffect } from "react";
 import { ChartGantt } from "lucide-react";
 
-const trafficMetrics = [
-    { label: "Page Views", value: "Value", change: "Change %" },
-    { label: "Unique Visitors", value: "Value", change: "Change %" },
-    { label: "Daily Traffic", value: "Value", change: "Change %" },
-    { label: "Conversion Rate", value: "Value", change: "Change %" },
-    { label: "Bounce Rate", value: "Value", change: "Change %" },
-];
+import Box from "../../../components/Box";
+
+import { getPwebTraffic } from "../../../api/pweb";
+import type { PwebTraffic } from "../../../data/pweb";
 
 const Traffic = () => {
+    const [trafficData, setTrafficData] = useState<PwebTraffic | null>(null);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            const data = await getPwebTraffic();
+            setTrafficData(data);
+        };
+        fetchData();
+    }, []);
+
+    const calculateChange = (current: number | null, previous: number | null) => {
+        if (current === null || previous === null || previous === 0) return "N/A";
+        return (((current - previous) / previous) * 100).toFixed(2);
+    };
+
+    const trafficMetrics = trafficData
+        ? [
+            {
+                label: "Total Unique Visitors",
+                current: trafficData.total_unique_visits,
+                previous: trafficData.unique_visits_last_30,
+            },
+            {
+                label: "Total Page Views",
+                current: trafficData.home_page_views
+                    + trafficData.changelog_page_views
+                    + trafficData.article_page_views,
+                previous: trafficData.home_page_views_last_30
+                    + trafficData.changelog_page_views_last_30
+                    + trafficData.article_page_views_last_30,
+            },
+            {
+                label: "Total Submissions",
+                current: trafficData.total_contact_submissions,
+                previous: trafficData.contact_submissions_last_30,
+            },
+            {
+                label: "Avg Session Length",
+                current: trafficData.avg_session_length_seconds,
+                previous: trafficData.avg_session_length_seconds_last_30,
+            },
+        ].map(({ label, current, previous }) => ({
+            label,
+            value: current,
+            change: calculateChange(current, previous),
+        }))
+        : [];
+
     return (
         <Box
             label="Traffic Overview"
