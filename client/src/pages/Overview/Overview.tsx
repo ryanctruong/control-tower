@@ -7,7 +7,7 @@ import { Cloud } from "lucide-react";
 
 const Overview = () => {
     return (
-        <div className="w-full max-w-6xl flex flex-col gap-4">
+        <div className="w-full h-full max-w-6xl flex flex-col items-center justify-center gap-4">
             <Metrics />
             <div className="w-full max-w-6xl">
                 <div className="grid grid-cols-1 md:grid-cols-[7fr_3fr] gap-4">
