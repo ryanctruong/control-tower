@@ -1,16 +1,16 @@
 import { ArrowUpRight } from "lucide-react";
 import Box from "../components/Box";
 
-type TrafficProps = {
+type MetricsCardProps = {
     label: string;
-    value: string;
-    change?: string;
+    value: number;
+    change?: number;
     detail: string;
     icon: typeof ArrowUpRight;
     budget?: { limit: number; spent: number };
 };
 
-const Traffic = ({ label, value, change, detail, icon: Icon, budget }: TrafficProps) => {
+const MetricsCard = ({ label, value, change, detail, icon: Icon, budget }: MetricsCardProps) => {
     return (
         <Box
             label={label}
@@ -49,4 +49,4 @@ const Traffic = ({ label, value, change, detail, icon: Icon, budget }: TrafficPr
     );
 };
 
-export default Traffic;
+export default MetricsCard;
