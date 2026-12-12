@@ -76,6 +76,7 @@ session_stats AS (
             WHERE started_at >= b.previous_start
               AND started_at < b.current_start
         ) AS sessions_previous_30,
+        COUNT(DISTINCT visitor_id) AS active_visitors,
         COUNT(DISTINCT visitor_id) FILTER (
             WHERE started_at >= b.current_start
               AND started_at < b.period_end
@@ -83,7 +84,25 @@ session_stats AS (
         COUNT(DISTINCT visitor_id) FILTER (
             WHERE started_at >= b.previous_start
               AND started_at < b.current_start
-        ) AS active_visitors_previous_30
+        ) AS active_visitors_previous_30,
+        ROUND(
+            AVG(EXTRACT(EPOCH FROM (last_seen_at - started_at))),
+            2
+        ) AS avg_session_length_seconds,
+        ROUND(
+            AVG(EXTRACT(EPOCH FROM (last_seen_at - started_at))) FILTER (
+                WHERE started_at >= b.current_start
+                  AND started_at < b.period_end
+            ),
+            2
+        ) AS avg_session_length_seconds_last_30,
+        ROUND(
+            AVG(EXTRACT(EPOCH FROM (last_seen_at - started_at))) FILTER (
+                WHERE started_at >= b.previous_start
+                  AND started_at < b.current_start
+            ),
+            2
+        ) AS avg_session_length_seconds_previous_30
     FROM public.visit_sessions
     CROSS JOIN bounds b
 ),
