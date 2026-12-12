@@ -3,8 +3,8 @@ import Box from "../components/Box";
 
 type MetricsCardProps = {
     label: string;
-    value: number;
-    change?: number;
+    value: string;
+    change?: string;
     detail: string;
     icon: typeof ArrowUpRight;
     budget?: { limit: number; spent: number };
