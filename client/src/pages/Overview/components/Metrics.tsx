@@ -44,7 +44,12 @@ const Metrics = ({ data }: { data: OverviewMetrics | null }) => {
             detail: "vs. previous 30 days",
             icon: Target,
         },
-    ] : [];
+    ] : [
+        { label: "Daily Visitors", icon: Users, value: "", detail: "" },
+        { label: "GCP spending", icon: Cloud, value: "", detail: "" },
+        { label: "LLM requests", icon: Sparkles, value: "", detail: "" },
+        { label: "Model accuracy", icon: Target, value: "", detail: "" },
+    ];
 
     return (
         <section className="w-full max-w-6xl" aria-label="Key metrics">
@@ -52,6 +57,7 @@ const Metrics = ({ data }: { data: OverviewMetrics | null }) => {
                 {metrics.map((metric) => (
                     <MetricCard
                         key={metric.label}
+                        loading={data === null}
                         {...metric}
                     />
                 ))}

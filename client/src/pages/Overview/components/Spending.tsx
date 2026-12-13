@@ -1,3 +1,4 @@
+import LoadingIndicator from "../../../components/LoadingIndicator";
 import { useId, useState } from "react";
 import { Cloud } from "lucide-react";
 import Box from "../../../components/Box";
@@ -73,7 +74,7 @@ const Spending = ({ data }: { data: OverviewMetrics | null }) => {
     return (
         <Box label="Cloud & AI Spending" icon={Cloud} className="min-h-0 p-4 sm:px-5" contentClassName="overview-card-content">
             {data === null ? (
-                <p role="status" className="py-12 text-center text-sm text-stone-500">Loading spending...</p>
+                <LoadingIndicator />
             ) : weeks.length === 0 ? (
                 <p className="py-12 text-center text-sm text-stone-500">No weekly spending available for this month.</p>
             ) : (

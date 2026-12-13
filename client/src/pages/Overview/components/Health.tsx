@@ -1,3 +1,4 @@
+import LoadingIndicator from "../../../components/LoadingIndicator";
 import Box from "../../../components/Box";
 
 import type { OverviewMetrics } from "../../../data/overview";
@@ -8,7 +9,7 @@ const Health = ({ data }: { data: OverviewMetrics | null }) => {
     return (
         <Box label="Health Overview" icon={Layers} className="min-h-0 p-4 sm:px-5" contentClassName="overview-card-content">
             {data === null ? (
-                <p className="mt-2 py-3 text-sm text-stone-500">Loading services...</p>
+                <LoadingIndicator />
             ) : data.cloud_run_services.length === 0 ? (
                 <p className="mt-2 py-3 text-sm text-stone-500">No services available.</p>
             ) : (

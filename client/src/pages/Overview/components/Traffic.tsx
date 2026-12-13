@@ -1,4 +1,5 @@
-import { ChartGantt, LoaderCircle } from "lucide-react";
+import LoadingIndicator from "../../../components/LoadingIndicator";
+import { ChartGantt } from "lucide-react";
 import Box from "../../../components/Box";
 import Pill from "../../../components/Pill";
 
@@ -58,12 +59,7 @@ const Traffic = ({ data }: { data: OverviewMetrics | null }) => {
                     {data === null ? (
                         <tr>
                             <td colSpan={3} className="py-3">
-                                <div role="status" className="flex justify-center">
-                                    <LoaderCircle
-                                        className="h-5 w-5 animate-spin text-forest-green motion-reduce:animate-none"
-                                        aria-hidden="true"
-                                    />
-                                </div>
+                                <LoadingIndicator />
                             </td>
                         </tr>
                     ) : (
