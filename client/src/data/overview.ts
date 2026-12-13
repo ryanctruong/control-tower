@@ -9,6 +9,11 @@ export type CloudRunService = {
     last_transition_time: string | null;
 };
 
+export type ServiceCost = {
+    service: string;
+    net_cost: number;
+};
+
 export type WeeklyCost = {
     week_start: string;
     week_end: string;
@@ -17,6 +22,7 @@ export type WeeklyCost = {
 
 export type MonthlyCost = {
     total: number;
+    services: ServiceCost[];
     weekly: WeeklyCost[];
 };
 

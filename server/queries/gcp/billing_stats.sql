@@ -10,6 +10,7 @@ WITH bounds AS (
 ),
 line_costs AS (
     SELECT
+        service.description AS service,
         DATE(usage_start_time, 'America/Chicago') AS usage_date,
         currency,
         usage_start_time >= b.current_month_start
@@ -56,6 +57,18 @@ weekly_costs AS (
     LEFT JOIN line_costs AS l
         ON l.usage_date BETWEEN w.week_start AND w.week_end
     GROUP BY w.month_start, w.week_start, w.week_end
+),
+service_costs AS (
+    SELECT
+        service,
+        IF(
+            COUNT(DISTINCT currency) > 1,
+            ERROR('Cannot sum costs in multiple currencies'),
+            COALESCE(SUM(line_net_cost), 0)
+        ) AS net_cost
+    FROM line_costs
+    WHERE is_current_month
+    GROUP BY service
 )
 SELECT
     IF(
@@ -70,9 +83,13 @@ SELECT
             COALESCE(SUM(IF(is_current_month, line_net_cost, 0)), 0)
         ) AS total,
         ARRAY(
+            SELECT AS STRUCT service, net_cost
+            FROM service_costs
+            ORDER BY net_cost DESC, service
+        ) AS services,
+        ARRAY(
             SELECT AS STRUCT week_start, week_end, net_cost
             FROM weekly_costs
-            WHERE month_start = (SELECT DATE(current_month_start, 'America/Chicago') FROM bounds)
             ORDER BY week_start
         ) AS weekly
     ) AS net_cost_current_month,
