@@ -18,7 +18,7 @@ def overview():
         ),
         "gcp": (
             db.get_gcp_data,
-            ["ai_stats.sql", "billing_stats.sql"],
+            ["ai_stats.sql", "billing_stats.sql", "vertex_ai_billing_stats.sql"],
         ),
     }
 

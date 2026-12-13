@@ -43,5 +43,8 @@ export type OverviewMetrics = {
     net_cost: number;
     net_cost_last_30: number;
     net_cost_previous_30: number;
+    vertex_ai_net_cost: number;
+    vertex_ai_net_cost_last_30: number;
+    vertex_ai_net_cost_previous_30: number;
     cloud_run_services: CloudRunService[];
 };
