@@ -27,11 +27,11 @@ const Overview = () => {
             <Metrics data={data} />
             <div className="overview-chart-row grid min-h-0 grid-cols-1 gap-4 md:grid-cols-[3fr_2fr]">
                 <Spending data={data} />
-                <TotalSpending data={data} />
+                <Traffic data={data} />
             </div>
             <div className="grid min-h-0 grid-cols-1 gap-4 md:grid-cols-3">
-                <Traffic data={data} />
                 <Health data={data} />
+                <TotalSpending data={data} />
                 <Activity />
             </div>
         </div>
