@@ -1,16 +1,11 @@
 import { ChartGantt, LoaderCircle } from "lucide-react";
-
 import Box from "../../../components/Box";
 import Pill from "../../../components/Pill";
 
+import { calculateChange } from "../../../utils/calculateChange";
 import type { OverviewMetrics } from "../../../data/overview";
 
 const Traffic = ({ data }: { data: OverviewMetrics | null }) => {
-    const calculateChange = (current: number | null, previous: number | null) => {
-        if (current === null || previous === null || previous === 0) return null;
-        return ((current - previous) / previous) * 100;
-    };
-
     const trafficMetrics = data
         ? [
             {
