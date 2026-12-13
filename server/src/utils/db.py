@@ -17,6 +17,14 @@ def get_sql_data(conn, path, query):
         columns = [column.name for column in cur.description]
         return dict(zip(columns, cur.fetchone()))
 
+def serialize_bigquery_value(value):
+    if isinstance(value, bigquery.table.Row):
+        return {key: serialize_bigquery_value(value[key]) for key in value.keys()}
+    if isinstance(value, list):
+        return [serialize_bigquery_value(item) for item in value]
+    return value
+
+
 def get_gcp_data(path, query):
     dataset_id = f"{config.GCP_PROJECT_ID}.billing_export"
     invoice_month = datetime.now(ZoneInfo("America/Chicago")).strftime("%Y%m")
@@ -46,5 +54,4 @@ def get_gcp_data(path, query):
         ]
     ))
     result = job.result()
-    columns = [field.name for field in result.schema]
-    return dict(zip(columns, next(result)))
+    return serialize_bigquery_value(next(result))
