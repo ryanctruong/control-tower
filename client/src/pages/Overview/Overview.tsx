@@ -33,7 +33,7 @@ const Overview = () => {
             </div>
             <div className="w-full max-w-6xl">
                 <div className="grid grid-cols-3 gap-4">
-                    <Health />
+                    <Health data={data}/>
                     <Activity />
                 </div>
             </div>
