@@ -5,10 +5,10 @@ import Box from "../../../components/Box";
 import Pill from "../../../components/Pill";
 
 import { getPwebTraffic } from "../../../api/pweb";
-import type { PwebTraffic } from "../../../data/pweb";
+import type { OverviewMetrics } from "../../../data/overview";
 
 const Traffic = () => {
-    const [trafficData, setTrafficData] = useState<PwebTraffic | null>(null);
+    const [trafficData, setTrafficData] = useState<OverviewMetrics | null>(null);
 
     useEffect(() => {
         const fetchData = async () => {

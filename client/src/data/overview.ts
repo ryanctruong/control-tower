@@ -1,4 +1,18 @@
-export type PwebTraffic = {
+export type CloudRunService = {
+    name: string;
+    region: string;
+    url: string | null;
+    healthy: boolean | null;
+    state: string;
+    reconciling: boolean;
+    message: string | null;
+    last_transition_time: string | null;
+};
+
+export type OverviewMetrics = {
+    visitors_today: number;
+    visitors_yesterday: number;
+    visitors_day_before_yesterday: number;
     total_unique_visits: number;
     unique_visits_last_30: number;
     unique_visits_previous_30: number;
@@ -23,4 +37,11 @@ export type PwebTraffic = {
     total_contact_submissions: number;
     contact_submissions_last_30: number;
     contact_submissions_previous_30: number;
+    llm_calls_total: number;
+    llm_calls_last_30: number;
+    llm_calls_previous_30: number;
+    net_cost: number;
+    net_cost_last_30: number;
+    net_cost_previous_30: number;
+    cloud_run_services: CloudRunService[];
 };

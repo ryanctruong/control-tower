@@ -44,5 +44,4 @@ def get_cloud_run_health(project_id, regions):
                 params = {"pageSize": 100, "pageToken": token}
     return {
         "cloud_run_services": sorted(services, key=lambda s: (s["region"], s["name"])),
-        "cloud_run_health_checked_at": datetime.now(timezone.utc).isoformat(),
     }
