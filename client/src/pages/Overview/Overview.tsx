@@ -24,7 +24,7 @@ const Overview = () => {
 
     return (
         <div className="w-full h-full max-w-6xl flex flex-col items-center justify-center gap-4">
-            <Metrics />
+            <Metrics data={data}/>
             <div className="w-full max-w-6xl">
                 <div className="grid grid-cols-1 md:grid-cols-[7fr_3fr] gap-4">
                     <Box label="Cloud & AI Spending" icon={Cloud} className="p-4 sm:px-5"></Box>

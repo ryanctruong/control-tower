@@ -1,10 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import Box from "../components/Box";
+import Pill from "../components/Pill";
 
 type MetricsCardProps = {
     label: string;
     value: string;
-    change?: string;
+    change?: number | null;
     detail: string;
     icon: typeof ArrowUpRight;
     budget?: { limit: number; spent: number };
@@ -37,10 +38,9 @@ const MetricsCard = ({ label, value, change, detail, icon: Icon, budget }: Metri
                             <div className="h-full rounded-full bg-forest-green" style={{ width: `${Math.min(100, (budget.spent / budget.limit) * 100)}%` }} />
                         </div>
                     </>
-                ) : change && (
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-forest-green tabular-nums">
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        {change}
+                ) : change !== undefined && (
+                    <span className="self-start">
+                        <Pill change={change} />
                     </span>
                 )}
                 <p className="mt-1.5 text-xs text-stone-600">{detail}</p>
