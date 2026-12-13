@@ -32,11 +32,6 @@ month_periods AS (
         DATE(current_month_start, 'America/Chicago') AS month_start,
         DATE(period_end, 'America/Chicago') AS month_end
     FROM bounds
-    UNION ALL
-    SELECT
-        DATE(previous_month_start, 'America/Chicago'),
-        DATE_SUB(DATE(current_month_start, 'America/Chicago'), INTERVAL 1 DAY)
-    FROM bounds
 ),
 weeks AS (
     SELECT
@@ -82,17 +77,9 @@ SELECT
             ORDER BY week_start
         ) AS weekly
     ) AS vertex_ai_net_cost_current_month,
-    STRUCT(
-        IF(
-            COUNT(DISTINCT IF(is_previous_month, currency, NULL)) > 1,
-            ERROR('Cannot sum costs in multiple currencies'),
-            COALESCE(SUM(IF(is_previous_month, line_net_cost, 0)), 0)
-        ) AS total,
-        ARRAY(
-            SELECT AS STRUCT week_start, week_end, net_cost
-            FROM weekly_costs
-            WHERE month_start = (SELECT DATE(previous_month_start, 'America/Chicago') FROM bounds)
-            ORDER BY week_start
-        ) AS weekly
+    IF(
+        COUNT(DISTINCT IF(is_previous_month, currency, NULL)) > 1,
+        ERROR('Cannot sum costs in multiple currencies'),
+        COALESCE(SUM(IF(is_previous_month, line_net_cost, 0)), 0)
     ) AS vertex_ai_net_cost_previous_month
 FROM line_costs

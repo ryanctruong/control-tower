@@ -53,9 +53,9 @@ export type OverviewMetrics = {
     llm_calls_previous_30: number;
     net_cost: number;
     net_cost_current_month: MonthlyCost;
-    net_cost_previous_month: MonthlyCost;
+    net_cost_previous_month: number;
     vertex_ai_net_cost: number;
     vertex_ai_net_cost_current_month: MonthlyCost;
-    vertex_ai_net_cost_previous_month: MonthlyCost;
+    vertex_ai_net_cost_previous_month: number;
     cloud_run_services: CloudRunService[];
 };
