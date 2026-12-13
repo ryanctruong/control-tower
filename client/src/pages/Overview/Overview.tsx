@@ -7,7 +7,7 @@ import Health from "./components/Health";
 import Activity from "./components/Activity";
 import { Cloud } from "lucide-react";
 
-import { getOverview } from "../../api/pweb";
+import { getOverview } from "../../api/overview";
 import type { OverviewMetrics } from "../../data/overview";
 
 const Overview = () => {
