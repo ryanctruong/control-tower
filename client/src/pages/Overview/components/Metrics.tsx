@@ -25,10 +25,10 @@ const Metrics = ({ data }: { data: OverviewMetrics | null }) => {
         },
         {
             label: "GCP spending",
-            value: "$" + data.net_cost_last_30.toFixed(2),
+            value: "$" + data.net_cost_current_month.total.toFixed(2),
             detail: "of $25 monthly budget",
             icon: Cloud,
-            budget: { limit: 25, spent: data.net_cost_last_30 },
+            budget: { limit: 25, spent: data.net_cost_current_month.total },
         },
         {
             label: "LLM requests",

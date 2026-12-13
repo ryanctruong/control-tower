@@ -9,6 +9,17 @@ export type CloudRunService = {
     last_transition_time: string | null;
 };
 
+export type WeeklyCost = {
+    week_start: string;
+    week_end: string;
+    net_cost: number;
+};
+
+export type MonthlyCost = {
+    total: number;
+    weekly: WeeklyCost[];
+};
+
 export type OverviewMetrics = {
     visitors_today: number;
     visitors_yesterday: number;
@@ -41,10 +52,10 @@ export type OverviewMetrics = {
     llm_calls_last_30: number;
     llm_calls_previous_30: number;
     net_cost: number;
-    net_cost_last_30: number;
-    net_cost_previous_30: number;
+    net_cost_current_month: MonthlyCost;
+    net_cost_previous_month: MonthlyCost;
     vertex_ai_net_cost: number;
-    vertex_ai_net_cost_last_30: number;
-    vertex_ai_net_cost_previous_30: number;
+    vertex_ai_net_cost_current_month: MonthlyCost;
+    vertex_ai_net_cost_previous_month: MonthlyCost;
     cloud_run_services: CloudRunService[];
 };
