@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 
 import Metrics from "./components/Metrics"
 import Spending from "./components/Spending";
+import TotalSpending from "./components/TotalSpending";
 import Traffic from "./components/Traffic";
 import Health from "./components/Health";
 import Activity from "./components/Activity";
@@ -27,11 +28,12 @@ const Overview = () => {
             <div className="w-full max-w-6xl">
                 <div className="grid grid-cols-1 md:grid-cols-[7fr_3fr] gap-4">
                     <Spending data={data} />
-                    <Traffic data={data} />
+                    <TotalSpending data={data} />
                 </div>
             </div>
             <div className="w-full max-w-6xl">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                    <Traffic data={data} />
                     <Health data={data} />
                     <Activity />
                 </div>
