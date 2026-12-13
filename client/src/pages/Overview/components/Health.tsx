@@ -1,37 +1,50 @@
 import Box from "../../../components/Box";
 
 import type { OverviewMetrics } from "../../../data/overview";
-import { Layers, SquareArrowUpRightExit } from "lucide-react";
+import { CircleCheck, CircleHelp, CircleX, Layers, SquareArrowUpRightExit } from "lucide-react";
 
 const Health = ({ data }: { data: OverviewMetrics | null }) => {
 
     return (
         <Box label="Health Overview" icon={Layers} className="p-4 sm:px-5">
-            <ul className="mt-2 divide-y divide-foam-green/70 text-sm text-stone-600">
-                {data?.cloud_run_services.map(({ name, healthy, url }) => (
-                    <li key={name} className="flex min-w-0 items-center justify-between gap-3 py-1">
-                        <div className="flex min-w-0 items-center gap-2">
-                            <span
-                                className={`h-2.5 w-2.5 shrink-0 rounded-full ${healthy ? "bg-forest-green" : "bg-red"}`}
-                                aria-hidden="true"
-                            />
-                            <span className="min-w-0 wrap-break-word">
-                                {name}
-                                <span className="sr-only">: {healthy ? "Healthy" : "Unhealthy"}</span>
-                            </span>
-                        </div>
-                        <a
-                            href={`${url}`}
-                            aria-label={`Open ${name}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-forest-green transition-colors hover:bg-foam-green/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-green"
-                        >
-                            <SquareArrowUpRightExit className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                    </li>
-                ))}
-            </ul>
+            {data === null ? (
+                <p className="mt-2 py-3 text-sm text-stone-500">Loading services...</p>
+            ) : data.cloud_run_services.length === 0 ? (
+                <p className="mt-2 py-3 text-sm text-stone-500">No services available.</p>
+            ) : (
+                <ul className="mt-2 divide-y divide-foam-green/70 text-sm">
+                    {data.cloud_run_services.map(({ name, region, healthy, url }) => {
+                        const StatusIcon = healthy === null ? CircleHelp : healthy ? CircleCheck : CircleX;
+                        const status = healthy === null ? "Unknown" : healthy ? "Healthy" : "Unhealthy";
+
+                        return (
+                            <li key={`${region}/${name}`} className="flex min-w-0 items-center gap-3 py-1">
+                                <StatusIcon
+                                    className={`h-4 w-4 shrink-0 ${healthy === null ? "text-stone-500" : healthy ? "text-forest-green" : "text-dark-red"}`}
+                                    aria-hidden="true"
+                                />
+                                <p className="min-w-0 flex-1 wrap-break-word font-medium text-stone-700">
+                                    {name}
+                                    <span className="sr-only">: {status}</span>
+                                </p>
+                                {url ? (
+                                    <a
+                                        href={url}
+                                        aria-label={`Open ${name} in a new tab`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-forest-green transition-colors hover:bg-foam-green/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-green"
+                                    >
+                                        <SquareArrowUpRightExit className="h-4 w-4" aria-hidden="true" />
+                                    </a>
+                                ) : (
+                                    <span className="text-xs text-stone-500">Link unavailable</span>
+                                )}
+                            </li>
+                        );
+                    })}
+                </ul>
+            )}
         </Box>
     );
 };
