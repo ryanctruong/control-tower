@@ -1,10 +1,11 @@
 import { Cloud, Sparkles, Target, Users } from "lucide-react";
 import { calculateChange } from "../../../utils/calculateChange";
 
-import type { OverviewMetrics } from "../../../data/overview";
+import type { OverviewProps, OverviewSection } from "../../../data/overview";
 import MetricCard from "../../../components/MetricCard";
 
 type Metric = {
+    section?: OverviewSection;
     label: string;
     value: string;
     change?: number | null;
@@ -13,27 +14,27 @@ type Metric = {
     budget?: { limit: number; spent: number };
 };
 
-const Metrics = ({ data }: { data: OverviewMetrics | null }) => {
+const Metrics = ({ data, sections }: OverviewProps) => {
 
-    const metrics: Metric[] = data ? [
+    const metrics: Metric[] = [
         {
-            label: "Daily Visitors",
-            value: data.visitors_today.toString(),
-            change: calculateChange(data.visitors_today, data.visitors_yesterday),
+            section: "daily", label: "Daily Visitors",
+            value: data.visitors_today?.toString() ?? "Unavailable",
+            change: calculateChange(data.visitors_today ?? null, data.visitors_yesterday ?? null),
             detail: "vs. yesterday",
             icon: Users,
         },
         {
-            label: "GCP spending",
-            value: "$" + data.net_cost_current_month.total.toFixed(2),
+            section: "billing", label: "GCP spending",
+            value: data.net_cost_current_month ? "$" + data.net_cost_current_month.total.toFixed(2) : "Unavailable",
             detail: "of $25 monthly budget",
             icon: Cloud,
-            budget: { limit: 25, spent: data.net_cost_current_month.total },
+            budget: data.net_cost_current_month ? { limit: 25, spent: data.net_cost_current_month.total } : undefined,
         },
         {
-            label: "LLM requests",
-            value: data.llm_calls_last_30.toString(),
-            change: calculateChange(data.llm_calls_last_30, data.llm_calls_previous_30),
+            section: "ai_usage", label: "LLM requests",
+            value: data.llm_calls_last_30?.toString() ?? "Unavailable",
+            change: calculateChange(data.llm_calls_last_30 ?? null, data.llm_calls_previous_30 ?? null),
             detail: "vs. previous 30 days",
             icon: Sparkles,
         },
@@ -44,11 +45,6 @@ const Metrics = ({ data }: { data: OverviewMetrics | null }) => {
             detail: "vs. previous 30 days",
             icon: Target,
         },
-    ] : [
-        { label: "Daily Visitors", icon: Users, value: "", detail: "" },
-        { label: "GCP spending", icon: Cloud, value: "", detail: "" },
-        { label: "LLM requests", icon: Sparkles, value: "", detail: "" },
-        { label: "Model accuracy", icon: Target, value: "", detail: "" },
     ];
 
     return (
@@ -57,7 +53,7 @@ const Metrics = ({ data }: { data: OverviewMetrics | null }) => {
                 {metrics.map((metric) => (
                     <MetricCard
                         key={metric.label}
-                        loading={data === null}
+                        loading={metric.section !== undefined && sections[metric.section] === "loading"}
                         {...metric}
                     />
                 ))}

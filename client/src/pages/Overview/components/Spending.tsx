@@ -2,14 +2,14 @@ import LoadingIndicator from "../../../components/LoadingIndicator";
 import { useId, useState } from "react";
 import { Cloud } from "lucide-react";
 import Box from "../../../components/Box";
-import type { OverviewMetrics } from "../../../data/overview";
+import type { OverviewProps } from "../../../data/overview";
 
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const dateLabel = (value: string) => new Intl.DateTimeFormat("en-US", {
     month: "short", day: "numeric", timeZone: "UTC",
 }).format(new Date(`${value}T00:00:00Z`));
 
-const Spending = ({ data }: { data: OverviewMetrics | null }) => {
+const Spending = ({ data, sections }: OverviewProps) => {
     const titleId = useId();
     const [activeWeek, setActiveWeek] = useState<string | null>(null);
     const gcp = data?.net_cost_current_month;
@@ -73,10 +73,10 @@ const Spending = ({ data }: { data: OverviewMetrics | null }) => {
 
     return (
         <Box label="Cloud & AI Spending" icon={Cloud} className="min-h-0 p-4 sm:px-5" contentClassName="overview-card-content">
-            {data === null ? (
+            {!gcp && !vertex && (sections.billing === "loading" || sections.vertex_billing === "loading") ? (
                 <LoadingIndicator />
             ) : weeks.length === 0 ? (
-                <p className="py-12 text-center text-sm text-stone-500">No weekly spending available for this month.</p>
+                <p className="py-12 text-center text-sm text-stone-500">{sections.billing === "error" || sections.vertex_billing === "error" ? "Unable to load spending data." : "No weekly spending available for this month."}</p>
             ) : (
                 <>
                     <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -84,11 +84,11 @@ const Spending = ({ data }: { data: OverviewMetrics | null }) => {
                         <div className="flex flex-wrap gap-x-4 gap-y-2">
                             <span className="flex items-center gap-2 text-forest-green">
                                 <span className="w-5 border-t-2 border-forest-green" aria-hidden="true" />
-                                GCP total <strong className="font-medium tabular-nums">{money.format(gcp?.total ?? 0)}</strong>
+                                GCP total <strong className="font-medium tabular-nums">{(gcp ? money.format(gcp.total) : sections.billing === "loading" ? "Loading…" : "Unavailable")}</strong>
                             </span>
                             <span className="flex items-center gap-2 text-forest-green">
                                 <span className="w-5 border-t-2 border-dashed border-foam-green" aria-hidden="true" />
-                                Vertex AI <strong className="font-medium tabular-nums">{money.format(vertex?.total ?? 0)}</strong>
+                                Vertex AI <strong className="font-medium tabular-nums">{(vertex ? money.format(vertex.total) : sections.vertex_billing === "loading" ? "Loading…" : "Unavailable")}</strong>
                             </span>
                         </div>
                     </div>

@@ -65,3 +65,16 @@ export type OverviewMetrics = {
     vertex_ai_net_cost_previous_month: number;
     cloud_run_services: CloudRunService[];
 };
+
+export const overviewSections = ["contact", "daily", "pages", "sessions", "visitors", "ai_usage", "billing", "vertex_billing", "cloud_run_health"] as const;
+export type OverviewSection = typeof overviewSections[number];
+export type SectionStatus = "loading" | "success" | "error";
+export type OverviewState = {
+    data: Partial<OverviewMetrics>;
+    sections: Record<OverviewSection, SectionStatus>;
+};
+export const initialOverviewState = (): OverviewState => ({
+    data: {},
+    sections: Object.fromEntries(overviewSections.map(section => [section, "loading"])) as OverviewState["sections"],
+});
+export type OverviewProps = OverviewState;

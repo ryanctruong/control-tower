@@ -2,7 +2,7 @@ import LoadingIndicator from "../../../components/LoadingIndicator";
 import { useId, useState } from "react";
 import { ChartPie } from "lucide-react";
 import Box from "../../../components/Box";
-import type { OverviewMetrics } from "../../../data/overview";
+import type { OverviewProps } from "../../../data/overview";
 
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const serviceMoney = (value: number) => value !== 0 && Math.abs(value) < 0.01
@@ -19,7 +19,7 @@ const palette = [
     "#a39761",
 ];
 
-const TotalSpending = ({ data }: { data: OverviewMetrics | null }) => {
+const TotalSpending = ({ data, sections }: OverviewProps) => {
     const tooltipId = useId();
     const [activeService, setActiveService] = useState<string | null>(null);
     const spending = data?.net_cost_current_month;
@@ -51,7 +51,7 @@ const TotalSpending = ({ data }: { data: OverviewMetrics | null }) => {
 
     return (
         <Box label="Total spending" icon={ChartPie} className="min-h-0 p-4 sm:px-5" contentClassName="overview-card-content overview-donut-content">
-            {data === null ? (
+            {sections.billing === "error" ? (<p role="status" className="py-3 text-sm text-stone-500">Unable to load this section.</p>) : sections.billing === "loading" ? (
                 <LoadingIndicator />
             ) : (
                 <>

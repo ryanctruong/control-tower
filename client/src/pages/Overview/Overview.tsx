@@ -7,31 +7,56 @@ import Traffic from "./components/Traffic";
 import Health from "./components/Health";
 import Activity from "./components/Activity";
 
-import { getOverview } from "../../api/overview";
-import type { OverviewMetrics } from "../../data/overview";
+import { subscribeToOverview } from "../../api/overview";
+import { initialOverviewState } from "../../data/overview";
 
 const Overview = () => {
-    const [data, setData] = useState<OverviewMetrics | null>(null);
+    const [state, setState] = useState(initialOverviewState);
+    const [attempt, setAttempt] = useState(0);
+    const [interrupted, setInterrupted] = useState(false);
 
     useEffect(() => {
-        const fetchData = async () => {
-            const data = await getOverview();
-            setData(data);
-        };
-        fetchData();
-    }, []);
+        return subscribeToOverview({
+            onResult: (section, data) => setState(previous => ({
+                data: { ...previous.data, ...data },
+                sections: { ...previous.sections, [section]: "success" },
+            })),
+            onSectionError: section => setState(previous => ({
+                ...previous, sections: { ...previous.sections, [section]: "error" },
+            })),
+            onComplete: () => {},
+            onInterrupted: () => {
+                setInterrupted(true);
+                setState(previous => ({ ...previous, sections: Object.fromEntries(
+                    Object.entries(previous.sections).map(([key, status]) => [key, status === "loading" ? "error" : status])
+                ) as typeof previous.sections }));
+            },
+        });
+    }, [attempt]);
+
+    const retry = () => {
+        setState(initialOverviewState());
+        setInterrupted(false);
+        setAttempt(value => value + 1);
+    };
 
 
     return (
         <div className="overview-dashboard w-full max-w-6xl flex flex-col gap-4">
-            <Metrics data={data} />
+            {(interrupted || Object.values(state.sections).includes("error")) && (
+                <p role="status" className="text-sm text-stone-600">
+                    {interrupted ? "Loading was interrupted. Available results are shown." : "Some overview data could not be loaded."}
+                    {" "}<button type="button" onClick={retry} className="underline">Retry</button>
+                </p>
+            )}
+            <Metrics {...state} />
             <div className="overview-chart-row grid min-h-0 grid-cols-1 gap-4 md:grid-cols-[3fr_2fr]">
-                <Spending data={data} />
-                <Traffic data={data} />
+                <Spending {...state} />
+                <Traffic {...state} />
             </div>
             <div className="grid min-h-0 grid-cols-1 gap-4 md:grid-cols-3">
-                <Health data={data} />
-                <TotalSpending data={data} />
+                <Health {...state} />
+                <TotalSpending {...state} />
                 <Activity />
             </div>
         </div>

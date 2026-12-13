@@ -1,20 +1,20 @@
 import LoadingIndicator from "../../../components/LoadingIndicator";
 import Box from "../../../components/Box";
 
-import type { OverviewMetrics } from "../../../data/overview";
+import type { OverviewProps } from "../../../data/overview";
 import { CircleCheck, CircleHelp, CircleX, Layers, SquareArrowUpRightExit } from "lucide-react";
 
-const Health = ({ data }: { data: OverviewMetrics | null }) => {
+const Health = ({ data, sections }: OverviewProps) => {
 
     return (
         <Box label="Health Overview" icon={Layers} className="min-h-0 p-4 sm:px-5" contentClassName="overview-card-content">
-            {data === null ? (
+            {sections.cloud_run_health === "error" ? (<p role="status" className="py-3 text-sm text-stone-500">Unable to load this section.</p>) : sections.cloud_run_health === "loading" ? (
                 <LoadingIndicator />
-            ) : data.cloud_run_services.length === 0 ? (
+            ) : (data.cloud_run_services ?? []).length === 0 ? (
                 <p className="mt-2 py-3 text-sm text-stone-500">No services available.</p>
             ) : (
                 <ul className="mt-2 divide-y divide-foam-green/70 text-sm">
-                    {data.cloud_run_services.map(({ name, region, healthy, url }) => {
+                    {(data.cloud_run_services ?? []).map(({ name, region, healthy, url }) => {
                         const StatusIcon = healthy === null ? CircleHelp : healthy ? CircleCheck : CircleX;
                         const status = healthy === null ? "Unknown" : healthy ? "Healthy" : "Unhealthy";
 
