@@ -57,42 +57,26 @@ body {
   }
 }
 
-@media (min-width: 768px) {
-  .overview-donut-content {
-    display: flex;
-    flex-direction: column;
-  }
-
-
-  .overview-donut-content > p {
-    flex-shrink: 0;
-  }
-
-  .overview-service-legend {
-    min-height: 0;
-    overflow-y: auto;
-    scrollbar-width: thin;
-  }
+.overview-donut-content {
+  display: flex;
+  flex-direction: column;
 }
 
-.overview-donut-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 0;
+.overview-donut-content > p {
+  flex-shrink: 0;
+}
+
+.overview-donut-chart {
   flex: 1;
-  margin-top: 0.75rem;
+  min-height: 0;
+  margin-top: 0.5rem;
+  align-self: center;
+  width: 100%;
+  max-width: 20rem;
 }
 
-.overview-service-legend {
-  max-height: 100%;
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
-
-@media (min-width: 768px) {
-  .overview-donut {
-    max-width: min(14rem, calc(40dvh - 8rem));
+@media (max-width: 767px) {
+  .overview-donut-chart {
+    min-height: 16rem;
   }
 }

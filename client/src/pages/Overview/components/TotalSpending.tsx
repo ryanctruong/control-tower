@@ -1,3 +1,4 @@
+import { useId, useState } from "react";
 import { ChartPie } from "lucide-react";
 import Box from "../../../components/Box";
 import type { OverviewMetrics } from "../../../data/overview";
@@ -18,6 +19,8 @@ const palette = [
 ];
 
 const TotalSpending = ({ data }: { data: OverviewMetrics | null }) => {
+    const tooltipId = useId();
+    const [activeService, setActiveService] = useState<string | null>(null);
     const spending = data?.net_cost_current_month;
     const services = [...(spending?.services ?? [])]
         .sort((a, b) => a.service.localeCompare(b.service))
@@ -28,7 +31,7 @@ const TotalSpending = ({ data }: { data: OverviewMetrics | null }) => {
         .filter(service => service.net_cost !== 0);
     const magnitude = services.reduce((sum, service) => sum + Math.abs(service.net_cost), 0);
     const hasCredits = services.some(service => service.net_cost < 0);
-    const radius = 78;
+    const radius = 100;
     const circumference = 2 * Math.PI * radius;
     const segments = services.map((service, index) => ({
         ...service,
@@ -36,45 +39,50 @@ const TotalSpending = ({ data }: { data: OverviewMetrics | null }) => {
         offset: magnitude ? services.slice(0, index).reduce((sum, item) => sum + Math.abs(item.net_cost), 0) / magnitude * circumference : 0,
     }));
 
+    const active = services.find(service => service.service === activeService);
+    const slicePath = (offset: number, length: number) => {
+        const start = offset / circumference * Math.PI * 2 - Math.PI / 2;
+        const end = start + length / circumference * Math.PI * 2;
+        const middle = (start + end) / 2;
+        const point = (angle: number) => `${128 + Math.cos(angle) * radius},${128 + Math.sin(angle) * radius}`;
+        return `M${point(start)} A${radius},${radius} 0 0 1 ${point(middle)} A${radius},${radius} 0 0 1 ${point(end)}`;
+    };
+
     return (
         <Box label="Total spending" icon={ChartPie} className="min-h-0 p-4 sm:px-5" contentClassName="overview-card-content overview-donut-content">
             {data === null ? (
                 <p role="status" className="py-12 text-center text-sm text-stone-500">Loading service spending...</p>
             ) : (
                 <>
-                    <p className="mt-2 text-xs text-stone-500">Month to date by service</p>
-                    <div className="overview-donut-layout">
-                    <div className="overview-donut relative mx-auto aspect-square w-full max-w-56">
-                        <svg viewBox="0 0 224 224" className="h-full w-full" role="img" aria-label={`Monthly service spending: ${money.format(spending?.total ?? 0)}. Service breakdown in the adjacent legend.`}>
-                            <circle cx="112" cy="112" r={radius} fill="none" stroke="var(--color-foam-green)" strokeOpacity="0.35" strokeWidth="26" />
+                    <div className="overview-donut-chart relative">
+                        <svg viewBox="0 0 256 256" className="h-full w-full" role="group" aria-label={`Monthly service spending: ${money.format(spending?.total ?? 0)}`}>
+                            <circle cx="128" cy="128" r={radius} fill="none" stroke="var(--color-foam-green)" strokeOpacity="0.35" strokeWidth="28" />
                             {segments.filter(service => service.length > 0).map(service => (
-                                <circle key={service.service} cx="112" cy="112" r={radius} fill="none"
-                                    stroke={service.color} strokeWidth="26"
-                                    strokeDasharray={`${service.length} ${circumference}`}
-                                    strokeDashoffset={-service.offset} transform="rotate(-90 112 112)">
-                                    <title>{service.service}: {serviceMoney(service.net_cost)}</title>
-                                </circle>
+                                <path key={service.service} d={slicePath(service.offset, service.length)} fill="none"
+                                    stroke={service.color} strokeWidth={activeService === service.service ? 34 : 28}
+                                    tabIndex={0} role="img"
+                                    aria-label={`${service.service}: ${serviceMoney(service.net_cost)}`}
+                                    aria-describedby={activeService === service.service ? tooltipId : undefined}
+                                    onMouseEnter={() => setActiveService(service.service)}
+                                    onMouseLeave={() => setActiveService(null)}
+                                    onFocus={() => setActiveService(service.service)}
+                                    onBlur={() => setActiveService(null)}
+                                    onClick={() => setActiveService(service.service)}
+                                    onKeyDown={event => { if (event.key === "Escape") setActiveService(null); }}
+                                    className="cursor-pointer outline-none focus-visible:stroke-36"
+                                />
                             ))}
+                            <text x="128" y="118" textAnchor="middle" className="pointer-events-none fill-stone-500 text-sm">Total</text>
+                            <text x="128" y="150" textAnchor="middle" className="pointer-events-none fill-forest-green text-2xl font-semibold tabular-nums">{money.format(spending?.total ?? 0)}</text>
                         </svg>
-                        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-0 text-center">
-                            <span className="text-xs text-stone-500">Total</span>
-                            <strong className="mt-1 max-w-full whitespace-nowrap text-xl font-semibold tracking-tight tabular-nums text-forest-green">{money.format(spending?.total ?? 0)}</strong>
-                        </div>
+                        {active && (
+                            <div id={tooltipId} role="tooltip" className="pointer-events-none absolute bottom-2 left-1/2 z-10 w-max max-w-full -translate-x-1/2 rounded-lg border border-foam-green bg-pale-cream px-3 py-2 text-center text-xs shadow-sm">
+                                <p className="font-medium text-stone-700">{active.service}</p>
+                                <p className="mt-1 tabular-nums text-forest-green">{serviceMoney(active.net_cost)}</p>
+                            </div>
+                        )}
                     </div>
-                    {services.length > 0 ? (
-                        <ul className="overview-service-legend space-y-3 text-xs">
-                            {services.map(service => (
-                                <li key={service.service} className="grid grid-cols-[0.625rem_minmax(0,1fr)] items-center gap-x-2 gap-y-0.5">
-                                    <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: service.color }} aria-hidden="true" />
-                                    <span className="min-w-0 flex-1 text-stone-600">{service.service}</span>
-                                    <span className="col-start-2 font-medium tabular-nums text-forest-green">{serviceMoney(service.net_cost)}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    ) : (
-                        <p className="pb-4 text-center text-xs text-stone-500">No service spending this month.</p>
-                    )}
-                    </div>
+                    {services.length === 0 && <p className="pb-4 text-center text-xs text-stone-500">No service spending this month.</p>}
                     {hasCredits && <p className="mt-3 text-xs text-stone-500">Ring sizes show absolute costs. Negative amounts are credits included in the total.</p>}
                 </>
             )}
