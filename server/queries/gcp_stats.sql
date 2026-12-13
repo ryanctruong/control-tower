@@ -4,7 +4,6 @@ WITH bounds AS (
 line_costs AS (
     SELECT
         currency,
-        invoice.month = @invoice_month AS is_invoice_month,
         usage_start_time >= TIMESTAMP_SUB(b.period_end, INTERVAL 30 DAY)
             AND usage_start_time < b.period_end AS is_last_30,
         usage_start_time >= TIMESTAMP_SUB(b.period_end, INTERVAL 60 DAY)
@@ -16,13 +15,8 @@ line_costs AS (
     FROM `{table_id}`
     CROSS JOIN bounds AS b
     WHERE project.id = @project_id
-        AND (
-            invoice.month = @invoice_month
-            OR (
-                usage_start_time >= TIMESTAMP_SUB(b.period_end, INTERVAL 60 DAY)
-                AND usage_start_time < b.period_end
-            )
-        )
+        AND usage_start_time >= TIMESTAMP_SUB(b.period_end, INTERVAL 60 DAY)
+        AND usage_start_time < b.period_end
 ),
 llm_calls AS (
     SELECT
@@ -46,9 +40,9 @@ llm_calls AS (
 cost_stats AS (
     SELECT
         IF(
-            COUNT(DISTINCT IF(is_invoice_month, currency, NULL)) > 1,
+            COUNT(DISTINCT currency) > 1,
             ERROR('Cannot sum costs in multiple currencies'),
-            COALESCE(SUM(IF(is_invoice_month, line_net_cost, 0)), 0)
+            COALESCE(SUM(line_net_cost), 0)
         ) AS net_cost,
         IF(
             COUNT(DISTINCT IF(is_last_30, currency, NULL)) > 1,
