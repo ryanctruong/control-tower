@@ -43,7 +43,7 @@ const Traffic = ({ data }: { data: OverviewMetrics | null }) => {
         <Box
             label="Traffic Overview"
             icon={ChartGantt}
-            className="p-4 sm:px-5"
+            className="min-h-0 p-4 sm:px-5" contentClassName="overview-card-content"
         >
             <table className="mt-2 w-full text-sm">
                 <caption className="sr-only">Traffic metrics and percentage changes</caption>

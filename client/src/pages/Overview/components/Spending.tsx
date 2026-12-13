@@ -71,7 +71,7 @@ const Spending = ({ data }: { data: OverviewMetrics | null }) => {
         .map(day => `${monthStart.slice(0, 8)}${String(day).padStart(2, "0")}`) : [];
 
     return (
-        <Box label="Cloud & AI Spending" icon={Cloud} className="p-4 sm:px-5">
+        <Box label="Cloud & AI Spending" icon={Cloud} className="min-h-0 p-4 sm:px-5" contentClassName="overview-card-content">
             {data === null ? (
                 <p role="status" className="py-12 text-center text-sm text-stone-500">Loading spending...</p>
             ) : weeks.length === 0 ? (

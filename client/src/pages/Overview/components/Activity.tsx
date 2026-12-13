@@ -8,7 +8,7 @@ const activities = [
 
 const Activity = () => {
     return (
-        <Box label="Recent Activity" icon={ActivityIcon} className="p-4 sm:px-5">
+        <Box label="Recent Activity" icon={ActivityIcon} className="min-h-0 p-4 sm:px-5" contentClassName="overview-card-content">
             <ul className="mt-2 divide-y divide-foam-green/70 text-sm text-stone-600">
                 {activities.map(({ label, subLabel, time, icon: Icon }) => (
                     <li key={label} className="flex min-w-0 items-start justify-between gap-3 py-2">

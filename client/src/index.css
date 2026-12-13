@@ -12,3 +12,87 @@ body {
   background-color: var(--color-pale-cream);
   font-family: "Work Sans Variable", sans-serif !important;
 }
+
+.overview-card-content {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+@media (min-width: 768px) {
+  .overview-dashboard {
+    display: grid;
+    height: calc(100dvh - 2rem);
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .overview-dashboard > section article {
+    padding: 0.75rem;
+  }
+
+  .overview-dashboard > section article > p {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  .overview-card-content {
+    flex: 1;
+    overscroll-behavior: contain;
+  }
+
+  .overview-chart-row > article:first-child .overview-card-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .overview-chart-row svg {
+    max-height: 100%;
+  }
+
+  .overview-chart-row > article:first-child .overflow-x-auto {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .overview-donut-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+
+  .overview-donut-content > p {
+    flex-shrink: 0;
+  }
+
+  .overview-service-legend {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+.overview-donut-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 0;
+  flex: 1;
+  margin-top: 0.75rem;
+}
+
+.overview-service-legend {
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+@media (min-width: 768px) {
+  .overview-donut {
+    max-width: min(14rem, calc(40dvh - 8rem));
+  }
+}

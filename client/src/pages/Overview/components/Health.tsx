@@ -6,7 +6,7 @@ import { CircleCheck, CircleHelp, CircleX, Layers, SquareArrowUpRightExit } from
 const Health = ({ data }: { data: OverviewMetrics | null }) => {
 
     return (
-        <Box label="Health Overview" icon={Layers} className="p-4 sm:px-5">
+        <Box label="Health Overview" icon={Layers} className="min-h-0 p-4 sm:px-5" contentClassName="overview-card-content">
             {data === null ? (
                 <p className="mt-2 py-3 text-sm text-stone-500">Loading services...</p>
             ) : data.cloud_run_services.length === 0 ? (

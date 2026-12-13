@@ -23,20 +23,16 @@ const Overview = () => {
 
 
     return (
-        <div className="w-full h-full max-w-6xl flex flex-col items-center justify-center gap-4">
+        <div className="overview-dashboard w-full max-w-6xl flex flex-col gap-4">
             <Metrics data={data} />
-            <div className="w-full max-w-6xl">
-                <div className="grid grid-cols-1 md:grid-cols-[7fr_3fr] gap-4">
-                    <Spending data={data} />
-                    <TotalSpending data={data} />
-                </div>
+            <div className="overview-chart-row grid min-h-0 grid-cols-1 gap-4 md:grid-cols-[3fr_2fr]">
+                <Spending data={data} />
+                <TotalSpending data={data} />
             </div>
-            <div className="w-full max-w-6xl">
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                    <Traffic data={data} />
-                    <Health data={data} />
-                    <Activity />
-                </div>
+            <div className="grid min-h-0 grid-cols-1 gap-4 md:grid-cols-3">
+                <Traffic data={data} />
+                <Health data={data} />
+                <Activity />
             </div>
         </div>
     )
