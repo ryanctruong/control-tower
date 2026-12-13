@@ -18,7 +18,7 @@ def run_queries():
             ]
 
             for title, filename in queries:
-                with open(server_dir / "queries" / filename) as file:
+                with open(server_dir / "queries_temp" / filename) as file:
                     cur.execute(file.read())
 
                 print_table(
