@@ -6,7 +6,7 @@ import src.utils.cloud_run_health as cloud_run_health
 
 overview_router = APIRouter()
 
-@overview_router.get("/overview/")
+@overview_router.get("/overview")
 def overview():
     data = {}
     conn = db.get_connection()
