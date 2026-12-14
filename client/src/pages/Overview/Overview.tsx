@@ -5,7 +5,7 @@ import Spending from "./components/Spending";
 import TotalSpending from "./components/TotalSpending";
 import Traffic from "./components/Traffic";
 import Health from "./components/Health";
-import Activity from "./components/Activity";
+import Emails from "./components/Emails";
 
 import { subscribeToOverview } from "../../api/overview";
 import { initialOverviewState } from "../../data/overview";
@@ -57,7 +57,7 @@ const Overview = () => {
             <div className="grid min-h-0 grid-cols-1 gap-4 md:grid-cols-3">
                 <Health {...state} />
                 <TotalSpending {...state} />
-                <Activity />
+                <Emails />
             </div>
         </div>
     )

@@ -6,7 +6,7 @@ const activities = [
     { label: "12 unique viewers", subLabel: "Personal Website", time: "1 hr ago", icon: UsersRound }
 ];
 
-const Activity = () => {
+const Emails = () => {
     return (
         <Box label="Recent Activity" icon={ActivityIcon} className="min-h-0 p-4 sm:px-5" contentClassName="overview-card-content">
             <ul className="mt-2 divide-y divide-foam-green/70 text-sm text-stone-600">
@@ -27,4 +27,4 @@ const Activity = () => {
     );
 };
 
-export default Activity;
+export default Emails;
