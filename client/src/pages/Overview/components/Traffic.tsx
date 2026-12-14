@@ -9,18 +9,24 @@ import type { OverviewProps, OverviewSection } from "../../../data/overview";
 const Traffic = ({ data, sections }: OverviewProps) => {
     const trafficMetrics = [
             {
-                section: "visitors" as OverviewSection, label: "Total Unique Visitors",
+                section: "visitors" as OverviewSection, label: "Unique Visitors",
                 current: data.unique_visits_last_30,
                 previous: data.unique_visits_previous_30,
             },
             {
-                section: "pages" as OverviewSection, label: "Total Page Views",
-                current: (data.home_page_views_last_30 ?? 0)
-                    + (data.changelog_page_views_last_30 ?? 0)
-                    + (data.article_page_views_last_30 ?? 0),
-                previous: (data.home_page_views_previous_30 ?? 0)
-                    + (data.changelog_page_views_previous_30 ?? 0)
-                    + (data.article_page_views_previous_30 ?? 0),
+                section: "pages" as OverviewSection, label: "Home Page Views",
+                current: data.home_page_views_last_30,
+                previous: data.home_page_views_previous_30,
+            },
+            {
+                section: "pages" as OverviewSection, label: "Changelog Page Views",
+                current: data.changelog_page_views_last_30,
+                previous: data.changelog_page_views_previous_30,
+            },
+            {
+                section: "pages" as OverviewSection, label: "Article Page Views",
+                current: data.article_page_views_last_30,
+                previous: data.article_page_views_previous_30,
             },
             {
                 section: "contact" as OverviewSection, label: "Total Submissions",
