@@ -67,16 +67,9 @@ body {
 }
 
 .overview-donut-chart {
-  flex: 1;
-  min-height: 0;
+  flex: none;
+  height: 12rem;
+  width: 12rem;
   margin-top: 0.5rem;
   align-self: center;
-  width: 100%;
-  max-width: 20rem;
-}
-
-@media (max-width: 767px) {
-  .overview-donut-chart {
-    min-height: 16rem;
-  }
 }
