@@ -8,6 +8,22 @@ WITH
 SELECT
     COUNT(*) FILTER (
         WHERE
+            skip IS NOT NULL
+    ) AS total_skipped,
+    COUNT(*) FILTER (
+        WHERE
+            skip IS NOT NULL
+            AND updated_at >= b.current_start
+            AND updated_at < b.period_end
+    ) AS total_skipped_last_30,
+    COUNT(*) FILTER (
+        WHERE
+            skip IS NOT NULL
+            AND updated_at >= b.previous_start
+            AND updated_at < b.current_start
+    ) AS total_skipped_previous_30,
+    COUNT(*) FILTER (
+        WHERE
             skip IS NULL
     ) AS total_emails,
     COUNT(*) FILTER (
