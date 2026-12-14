@@ -86,8 +86,8 @@ const Spending = ({ data, sections }: OverviewProps) => {
                                 <span className="w-5 border-t-2 border-forest-green" aria-hidden="true" />
                                 GCP total <strong className="font-medium tabular-nums">{(gcp ? money.format(gcp.total) : sections.billing === "loading" ? "Loading…" : "Unavailable")}</strong>
                             </span>
-                            <span className="flex items-center gap-2 text-forest-green">
-                                <span className="w-5 border-t-2 border-dashed border-foam-green" aria-hidden="true" />
+                            <span className="flex items-center gap-2 text-dark-red">
+                                <span className="w-5 border-t-2 border-dashed border-red" aria-hidden="true" />
                                 Vertex AI <strong className="font-medium tabular-nums">{(vertex ? money.format(vertex.total) : sections.vertex_billing === "loading" ? "Loading…" : "Unavailable")}</strong>
                             </span>
                         </div>
@@ -97,8 +97,8 @@ const Spending = ({ data, sections }: OverviewProps) => {
                             <defs>
                                 {(["gcp", "vertex"] as const).map(key => (
                                     <linearGradient key={key} id={`${titleId}-${key}-fill`} x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stopColor={key === "gcp" ? "var(--color-forest-green)" : "var(--color-foam-green)"} stopOpacity="0.22" />
-                                        <stop offset="100%" stopColor={key === "gcp" ? "var(--color-forest-green)" : "var(--color-foam-green)"} stopOpacity="0.03" />
+                                        <stop offset="0%" stopColor={key === "gcp" ? "var(--color-forest-green)" : "var(--color-red)"} stopOpacity="0.22" />
+                                        <stop offset="100%" stopColor={key === "gcp" ? "var(--color-forest-green)" : "var(--color-red)"} stopOpacity="0.03" />
                                     </linearGradient>
                                 ))}
                             </defs>
@@ -115,7 +115,7 @@ const Spending = ({ data, sections }: OverviewProps) => {
                                 );
                             })}
                             {(["gcp", "vertex"] as const).map(key => (
-                                <g key={key} fill="white" stroke={key === "gcp" ? "var(--color-forest-green)" : "var(--color-foam-green)"}>
+                                <g key={key} fill="white" stroke={key === "gcp" ? "var(--color-forest-green)" : "var(--color-red)"}>
                                     {paths(key).map((segment, index) => (
                                         <path key={index} d={segment.line} fill="none" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" strokeDasharray={key === "vertex" ? "6 5" : undefined} />
                                     ))}
@@ -142,7 +142,7 @@ const Spending = ({ data, sections }: OverviewProps) => {
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-foam-green/40 pt-3 text-xs tabular-nums">
                             <span className="text-stone-500">{dateLabel(selected.start)}–{dateLabel(selected.end)}</span>
                             <span className="text-forest-green">GCP {selected.gcp === undefined ? "Unavailable" : money.format(selected.gcp)}</span>
-                            <span className="text-forest-green">Vertex AI {selected.vertex === undefined ? "Unavailable" : money.format(selected.vertex)}</span>
+                            <span className="text-dark-red">Vertex AI {selected.vertex === undefined ? "Unavailable" : money.format(selected.vertex)}</span>
                         </div>
                     )}
                 </>

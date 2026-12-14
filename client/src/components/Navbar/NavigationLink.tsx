@@ -12,7 +12,7 @@ const NavigationLink = ({ href, label, lucideIcon }: {
 
     return (
         <NavLink href={href} active={active} onClick={handleClick}
-            variant="primary" label={label} lucideIcon={lucideIcon}
+            variant="primary" className="[&>svg]:text-red" label={label} lucideIcon={lucideIcon}
         />
     );
 };
