@@ -24,12 +24,14 @@ const Overview = () => {
             onSectionError: section => setState(previous => ({
                 ...previous, sections: { ...previous.sections, [section]: "error" },
             })),
-            onComplete: () => {},
+            onComplete: () => { },
             onInterrupted: () => {
                 setInterrupted(true);
-                setState(previous => ({ ...previous, sections: Object.fromEntries(
-                    Object.entries(previous.sections).map(([key, status]) => [key, status === "loading" ? "error" : status])
-                ) as typeof previous.sections }));
+                setState(previous => ({
+                    ...previous, sections: Object.fromEntries(
+                        Object.entries(previous.sections).map(([key, status]) => [key, status === "loading" ? "error" : status])
+                    ) as typeof previous.sections
+                }));
             },
         });
     }, [attempt]);
@@ -52,12 +54,14 @@ const Overview = () => {
             <Metrics {...state} />
             <div className="overview-chart-row grid min-h-0 grid-cols-1 gap-4 md:grid-cols-[3fr_2fr]">
                 <Spending {...state} />
-                <Traffic {...state} />
+                <Emails {...state} />
+
             </div>
             <div className="grid min-h-0 grid-cols-1 gap-4 md:grid-cols-3">
                 <Health {...state} />
                 <TotalSpending {...state} />
-                <Emails />
+                <Traffic {...state} />
+
             </div>
         </div>
     )
