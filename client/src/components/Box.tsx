@@ -15,7 +15,7 @@ const Box = ({ children, className = "", label, icon: Icon, contentClassName, ..
         >
             <div className="flex shrink-0 items-start justify-between gap-3">
                 <h2 className="min-w-0 text-sm font-medium leading-5 text-stone-600">{label}</h2>
-                <Icon className="mt-0.5 h-4 w-4 shrink-0 text-red" aria-hidden="true" />
+                <Icon className="mt-0.5 h-4 w-4 shrink-0 text-forest-green/60" aria-hidden="true" />
             </div>
             {contentClassName ? <div className={contentClassName}>{children}</div> : children}
         </article>

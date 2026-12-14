@@ -40,7 +40,7 @@ const Health = ({ data, sections }: OverviewProps) => {
                                         rel="noopener noreferrer"
                                         className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-forest-green transition-colors hover:bg-foam-green/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-green"
                                     >
-                                        <SquareArrowUpRightExit className="h-4 w-4 text-red" aria-hidden="true" />
+                                        <SquareArrowUpRightExit className="h-4 w-4" aria-hidden="true" />
                                     </a>
                                 ) : (
                                     <span className="text-xs text-stone-500">Link unavailable</span>

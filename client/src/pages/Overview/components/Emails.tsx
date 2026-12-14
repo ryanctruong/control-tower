@@ -35,7 +35,7 @@ const Emails = ({ data, sections }: OverviewProps) => {
                 {metrics.map(({ label, icon: Icon, current, previous }) => (
                     <li key={label} className="flex min-w-0 items-center justify-between gap-3 py-2">
                         <div className="flex min-w-0 items-center gap-2">
-                            <Icon className="h-4 w-4 shrink-0 text-red" aria-hidden="true" />
+                            <Icon className="h-4 w-4 shrink-0 text-forest-green" aria-hidden="true" />
                             <span>{label}</span>
                         </div>
                         {sections.ghostbuster_totals === "loading" ? <LoadingIndicator /> : sections.ghostbuster_totals === "error" ? (
@@ -51,7 +51,7 @@ const Emails = ({ data, sections }: OverviewProps) => {
                 {activities.map(({ label, detail, timestamp, icon: Icon }) => (
                     <li key={label} className="flex min-w-0 items-start justify-between gap-3 py-2">
                         <div className="flex min-w-0 items-start gap-2">
-                            <Icon className="mt-0.5 h-4 w-4 shrink-0 text-red" aria-hidden="true" />
+                            <Icon className="mt-0.5 h-4 w-4 shrink-0 text-forest-green" aria-hidden="true" />
                             <div className="min-w-0 wrap-break-word">
                                 <p className="font-medium text-stone-700">{label}</p>
                                 {sections.ghostbuster_latest === "loading" ? <LoadingIndicator /> : (
