@@ -27,6 +27,20 @@ export type MonthlyCost = {
 };
 
 export type OverviewMetrics = {
+    total_emails: number;
+    total_emails_last_30: number;
+    total_emails_previous_30: number;
+    total_classified: number;
+    total_classified_last_30: number;
+    total_classified_previous_30: number;
+    total_true_classification: number;
+    total_true_classification_last_30: number;
+    total_true_classification_previous_30: number;
+    last_sender: string | null;
+    last_updated_at: string | null;
+    last_classified_sender: string | null;
+    last_classification: string | null;
+    last_classified_updated_at: string | null;
     visitors_today: number;
     visitors_yesterday: number;
     visitors_day_before_yesterday: number;
@@ -66,7 +80,7 @@ export type OverviewMetrics = {
     cloud_run_services: CloudRunService[];
 };
 
-export const overviewSections = ["contact", "daily", "pages", "sessions", "visitors", "ai_usage", "billing", "vertex_billing", "cloud_run_health"] as const;
+export const overviewSections = ["contact", "daily", "pages", "sessions", "visitors", "ghostbuster_totals", "ghostbuster_latest", "ai_usage", "billing", "vertex_billing", "cloud_run_health"] as const;
 export type OverviewSection = typeof overviewSections[number];
 export type SectionStatus = "loading" | "success" | "error";
 export type OverviewState = {

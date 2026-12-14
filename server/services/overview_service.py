@@ -13,9 +13,9 @@ import src.utils.cloud_run_health as cloud_run_health
 logger = logging.getLogger(__name__)
 query_slots = asyncio.Semaphore(6)
 
-def sql_query(filename):
+def sql_query(filename, path="pweb"):
     with db.get_connection() as conn:
-        return db.get_sql_data(conn, "pweb", filename)
+        return db.get_sql_data(conn, path, filename)
 
 def overview_tasks():
     tasks = {
@@ -26,6 +26,8 @@ def overview_tasks():
         }.items()
     }
     tasks.update({
+        "ghostbuster_totals": partial(sql_query, "total_stats.sql", "ghostbuster"),
+        "ghostbuster_latest": partial(sql_query, "lastest_email.sql", "ghostbuster"),
         "ai_usage": partial(db.get_gcp_data, "gcp", "ai_stats.sql"),
         "billing": partial(db.get_gcp_data, "gcp", "billing_stats.sql"),
         "vertex_billing": partial(db.get_gcp_data, "gcp", "vertex_ai_billing_stats.sql"),
