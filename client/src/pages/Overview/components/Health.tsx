@@ -14,7 +14,7 @@ const Health = ({ data, sections }: OverviewProps) => {
                 <p className="mt-2 py-3 text-sm text-stone-500">No services available.</p>
             ) : (
                 <ul className="mt-2 divide-y divide-foam-green/70 text-sm">
-                    {(data.cloud_run_services ?? []).map(({ name, region, healthy, url }) => {
+                    {(data.cloud_run_services ?? []).map(({ name, region, healthy, url, last_transition_time }) => {
                         const StatusIcon = healthy === null ? CircleHelp : healthy ? CircleCheck : CircleX;
                         const status = healthy === null ? "Unknown" : healthy ? "Healthy" : "Unhealthy";
 
@@ -24,10 +24,14 @@ const Health = ({ data, sections }: OverviewProps) => {
                                     className={`h-4 w-4 shrink-0 ${healthy === null ? "text-stone-500" : healthy ? "text-forest-green" : "text-dark-red"}`}
                                     aria-hidden="true"
                                 />
-                                <p className="min-w-0 flex-1 wrap-break-word font-medium text-stone-700">
-                                    {name}
-                                    <span className="sr-only">: {status}</span>
-                                </p>
+                                <div className="flex-1 min-w-0">
+                                    <p className="min-w-0 flex-1 wrap-break-word font-medium text-stone-700">
+                                        {name}
+                                        <span className="sr-only">: {status}</span>
+                                    </p>
+                                    <p className="text-stone-500 text-xs">LTT: {last_transition_time ? new Date(last_transition_time).toLocaleDateString() : "N/A"}</p>
+                                </div>
+
                                 {url ? (
                                     <a
                                         href={url}
