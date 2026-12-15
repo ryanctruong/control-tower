@@ -47,8 +47,9 @@ const Overview = () => {
         <div className="overview-dashboard w-full max-w-6xl flex flex-col gap-4">
             {(interrupted || Object.values(state.sections).includes("error")) && (
                 <p role="status" className="text-sm text-stone-600">
-                    {interrupted ? "Loading was interrupted. Available results are shown." : "Some overview data could not be loaded."}
+                    {interrupted ? "Loading was interrupted. Retry, or reload the page to sign in again if your session expired." : "Some overview data could not be loaded."}
                     {" "}<button type="button" onClick={retry} className="underline">Retry</button>
+                    {interrupted && <> · <button type="button" onClick={() => window.location.reload()} className="underline">Reload page</button></>}
                 </p>
             )}
             <Metrics {...state} />
