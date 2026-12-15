@@ -42,17 +42,17 @@ SELECT
     ) AS total_emails_yesterday,
     COUNT(*) FILTER (
         WHERE
-            classification_result IS NOT NULL
+            match_result ->> 'match_status' = 'matched'
     ) AS total_company_match,
     COUNT(*) FILTER (
         WHERE
-            classification_result IS NOT NULL
+            match_result ->> 'match_status' = 'matched'
             AND updated_at >= b.today_start
             AND updated_at < b.period_end
     ) AS total_company_match_today,
     COUNT(*) FILTER (
         WHERE
-            classification_result IS NOT NULL
+            match_result ->> 'match_status' = 'matched'
             AND updated_at >= b.yesterday_start
             AND updated_at < b.today_start
     ) AS total_company_match_yesterday,
