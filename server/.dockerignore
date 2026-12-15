@@ -1,0 +1,14 @@
+.env*
+venv
+.venv
+__pycache__
+**/__pycache__
+*.pyc
+queries_temp
+tmp.py
+
+.git
+*credentials*.json
+*service-account*.json
+*.pem
+*.key
