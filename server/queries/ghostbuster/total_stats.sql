@@ -2,8 +2,10 @@ WITH
     bounds AS (
         SELECT
             NOW() AS period_end,
-            NOW() - INTERVAL '30 days' AS current_start,
-            NOW() - INTERVAL '60 days' AS previous_start
+            DATE_TRUNC('day', NOW() AT TIME ZONE 'America/Chicago')
+                AT TIME ZONE 'America/Chicago' AS today_start,
+            (DATE_TRUNC('day', NOW() AT TIME ZONE 'America/Chicago') - INTERVAL '1 day')
+                AT TIME ZONE 'America/Chicago' AS yesterday_start
     )
 SELECT
     COUNT(*) FILTER (
@@ -13,15 +15,15 @@ SELECT
     COUNT(*) FILTER (
         WHERE
             skip IS NOT NULL
-            AND updated_at >= b.current_start
+            AND updated_at >= b.today_start
             AND updated_at < b.period_end
-    ) AS total_skipped_last_30,
+    ) AS total_skipped_today,
     COUNT(*) FILTER (
         WHERE
             skip IS NOT NULL
-            AND updated_at >= b.previous_start
-            AND updated_at < b.current_start
-    ) AS total_skipped_previous_30,
+            AND updated_at >= b.yesterday_start
+            AND updated_at < b.today_start
+    ) AS total_skipped_yesterday,
     COUNT(*) FILTER (
         WHERE
             skip IS NULL
@@ -29,15 +31,15 @@ SELECT
     COUNT(*) FILTER (
         WHERE
             skip IS NULL
-            AND updated_at >= b.current_start
+            AND updated_at >= b.today_start
             AND updated_at < b.period_end
-    ) AS total_emails_last_30,
+    ) AS total_emails_today,
     COUNT(*) FILTER (
         WHERE
             skip IS NULL
-            AND updated_at >= b.previous_start
-            AND updated_at < b.current_start
-    ) AS total_emails_previous_30,
+            AND updated_at >= b.yesterday_start
+            AND updated_at < b.today_start
+    ) AS total_emails_yesterday,
     COUNT(*) FILTER (
         WHERE
             classification_result IS NOT NULL
@@ -45,15 +47,15 @@ SELECT
     COUNT(*) FILTER (
         WHERE
             classification_result IS NOT NULL
-            AND updated_at >= b.current_start
+            AND updated_at >= b.today_start
             AND updated_at < b.period_end
-    ) AS total_company_match_last_30,
+    ) AS total_company_match_today,
     COUNT(*) FILTER (
         WHERE
             classification_result IS NOT NULL
-            AND updated_at >= b.previous_start
-            AND updated_at < b.current_start
-    ) AS total_company_match_previous_30,
+            AND updated_at >= b.yesterday_start
+            AND updated_at < b.today_start
+    ) AS total_company_match_yesterday,
     COUNT(*) FILTER (
         WHERE
             sheet_updated_at IS NOT NULL
@@ -61,15 +63,15 @@ SELECT
     COUNT(*) FILTER (
         WHERE
             sheet_updated_at IS NOT NULL
-            AND updated_at >= b.current_start
+            AND updated_at >= b.today_start
             AND updated_at < b.period_end
-    ) AS total_true_classification_last_30,
+    ) AS total_true_classification_today,
     COUNT(*) FILTER (
         WHERE
             sheet_updated_at IS NOT NULL
-            AND updated_at >= b.previous_start
-            AND updated_at < b.current_start
-    ) AS total_true_classification_previous_30
+            AND updated_at >= b.yesterday_start
+            AND updated_at < b.today_start
+    ) AS total_true_classification_yesterday
 FROM
     ghostbuster.email_processing
     CROSS JOIN bounds b;

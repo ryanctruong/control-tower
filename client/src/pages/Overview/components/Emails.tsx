@@ -19,10 +19,10 @@ const timeAgo = (timestamp: string | null | undefined) => {
 
 const Emails = ({ data, sections }: OverviewProps) => {
     const metrics = [
-        { label: "Total emails", icon: Mail, current: data.total_emails_last_30, previous: data.total_emails_previous_30 },
-        { label: "Company matches", icon: Building2, current: data.total_company_match_last_30, previous: data.total_company_match_previous_30 },
-        { label: "True classifications", icon: CheckCheck, current: data.total_true_classification_last_30, previous: data.total_true_classification_previous_30 },
-        { label: "Skipped emails", icon: SkipForward, current: data.total_skipped_last_30, previous: data.total_skipped_previous_30 },
+        { label: "Total emails", icon: Mail, current: data.total_emails_today, previous: data.total_emails_yesterday },
+        { label: "Company matches", icon: Building2, current: data.total_company_match_today, previous: data.total_company_match_yesterday },
+        { label: "True classifications", icon: CheckCheck, current: data.total_true_classification_today, previous: data.total_true_classification_yesterday },
+        { label: "Skipped emails", icon: SkipForward, current: data.total_skipped_today, previous: data.total_skipped_yesterday },
     ];
     const activities = [
         { label: "Last sender", detail: data.last_sender ?? "No sender yet", timestamp: data.last_updated_at, icon: MailOpen },

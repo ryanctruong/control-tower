@@ -28,17 +28,17 @@ export type MonthlyCost = {
 
 export type OverviewMetrics = {
     total_skipped: number;
-    total_skipped_last_30: number;
-    total_skipped_previous_30: number;
+    total_skipped_today: number;
+    total_skipped_yesterday: number;
     total_emails: number;
-    total_emails_last_30: number;
-    total_emails_previous_30: number;
+    total_emails_today: number;
+    total_emails_yesterday: number;
     total_company_match: number;
-    total_company_match_last_30: number;
-    total_company_match_previous_30: number;
+    total_company_match_today: number;
+    total_company_match_yesterday: number;
     total_true_classification: number;
-    total_true_classification_last_30: number;
-    total_true_classification_previous_30: number;
+    total_true_classification_today: number;
+    total_true_classification_yesterday: number;
     last_sender: string | null;
     last_updated_at: string | null;
     last_classified_sender: string | null;
