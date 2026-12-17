@@ -25,8 +25,8 @@ const Emails = ({ data, sections }: OverviewProps) => {
         { label: "Skipped emails", icon: SkipForward, current: data.total_skipped_today, previous: data.total_skipped_yesterday },
     ];
     const activities = [
-        { label: "Last sender", detail: data.last_sender ?? "No sender yet", timestamp: data.last_updated_at, icon: MailOpen },
         { label: "Last classified", detail: [data.last_classified_sender, data.last_classification].filter(Boolean).join(" · ") || "No classification yet", timestamp: data.last_classified_updated_at, icon: CheckCheck },
+        { label: "Last sender", detail: data.last_sender ?? "No sender yet", timestamp: data.last_updated_at, icon: MailOpen },
     ];
 
     return (
