@@ -42,22 +42,6 @@ SELECT
     ) AS total_emails_yesterday,
     COUNT(*) FILTER (
         WHERE
-            match_result ->> 'match_status' = 'matched'
-    ) AS total_company_match,
-    COUNT(*) FILTER (
-        WHERE
-            match_result ->> 'match_status' = 'matched'
-            AND updated_at >= b.today_start
-            AND updated_at < b.period_end
-    ) AS total_company_match_today,
-    COUNT(*) FILTER (
-        WHERE
-            match_result ->> 'match_status' = 'matched'
-            AND updated_at >= b.yesterday_start
-            AND updated_at < b.today_start
-    ) AS total_company_match_yesterday,
-    COUNT(*) FILTER (
-        WHERE
             sheet_updated_at IS NOT NULL
     ) AS total_true_classification,
     COUNT(*) FILTER (

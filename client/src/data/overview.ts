@@ -33,9 +33,6 @@ export type OverviewMetrics = {
     total_emails: number;
     total_emails_today: number;
     total_emails_yesterday: number;
-    total_company_match: number;
-    total_company_match_today: number;
-    total_company_match_yesterday: number;
     total_true_classification: number;
     total_true_classification_today: number;
     total_true_classification_yesterday: number;
