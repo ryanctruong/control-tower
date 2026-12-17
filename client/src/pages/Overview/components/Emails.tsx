@@ -1,4 +1,4 @@
-import { Building2, CheckCheck, Ghost, Mail, MailOpen, SkipForward } from "lucide-react";
+import { AlertCircle, CheckCheck, Ghost, Mail, MailOpen, SkipForward } from "lucide-react";
 import Box from "../../../components/Box";
 import LoadingIndicator from "../../../components/LoadingIndicator";
 import Pill from "../../../components/Pill";
@@ -20,13 +20,13 @@ const timeAgo = (timestamp: string | null | undefined) => {
 const Emails = ({ data, sections }: OverviewProps) => {
     const metrics = [
         { label: "Total emails", icon: Mail, current: data.total_emails_today, previous: data.total_emails_yesterday },
-        { label: "Company matches", icon: Building2, current: data.total_company_match_today, previous: data.total_company_match_yesterday },
         { label: "True classifications", icon: CheckCheck, current: data.total_true_classification_today, previous: data.total_true_classification_yesterday },
+        { label: "Unmatched classifications", icon: AlertCircle, current: data.total_unmatched_classification_today, previous: data.total_unmatched_classification_yesterday },
         { label: "Skipped emails", icon: SkipForward, current: data.total_skipped_today, previous: data.total_skipped_yesterday },
     ];
     const activities = [
-        { label: "Last sender", detail: data.last_sender ?? "No sender yet", timestamp: data.last_updated_at, icon: MailOpen },
         { label: "Last classified", detail: [data.last_classified_sender, data.last_classification].filter(Boolean).join(" · ") || "No classification yet", timestamp: data.last_classified_updated_at, icon: CheckCheck },
+        { label: "Last sender", detail: data.last_sender ?? "No sender yet", timestamp: data.last_updated_at, icon: MailOpen },
     ];
 
     return (
