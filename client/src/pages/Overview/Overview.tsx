@@ -1,5 +1,3 @@
-import { useState, useEffect } from "react";
-
 import Metrics from "./components/Metrics"
 import Spending from "./components/Spending";
 import TotalSpending from "./components/TotalSpending";
@@ -7,41 +5,10 @@ import Traffic from "./components/Traffic";
 import Health from "./components/Health";
 import Emails from "./components/Emails";
 
-import { subscribeToOverview } from "../../api/overview";
-import { initialOverviewState } from "../../data/overview";
+import { useOverview } from "./hooks/useOverview";
 
 const Overview = () => {
-    const [state, setState] = useState(initialOverviewState);
-    const [attempt, setAttempt] = useState(0);
-    const [interrupted, setInterrupted] = useState(false);
-
-    useEffect(() => {
-        return subscribeToOverview({
-            onResult: (section, data) => setState(previous => ({
-                data: { ...previous.data, ...data },
-                sections: { ...previous.sections, [section]: "success" },
-            })),
-            onSectionError: section => setState(previous => ({
-                ...previous, sections: { ...previous.sections, [section]: "error" },
-            })),
-            onComplete: () => { },
-            onInterrupted: () => {
-                setInterrupted(true);
-                setState(previous => ({
-                    ...previous, sections: Object.fromEntries(
-                        Object.entries(previous.sections).map(([key, status]) => [key, status === "loading" ? "error" : status])
-                    ) as typeof previous.sections
-                }));
-            },
-        });
-    }, [attempt]);
-
-    const retry = () => {
-        setState(initialOverviewState());
-        setInterrupted(false);
-        setAttempt(value => value + 1);
-    };
-
+    const { state, interrupted, retry } = useOverview();
 
     return (
         <div className="overview-dashboard w-full max-w-6xl flex flex-col gap-4">
