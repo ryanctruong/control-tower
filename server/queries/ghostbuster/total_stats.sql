@@ -71,7 +71,29 @@ SELECT
             sheet_updated_at IS NOT NULL
             AND updated_at >= b.yesterday_start
             AND updated_at < b.today_start
-    ) AS total_true_classification_yesterday
+    ) AS total_true_classification_yesterday,
+    COUNT(*) FILTER (
+        WHERE
+            classification_result ->> 'classification' != 'N/A'
+            AND sheet_updated_at IS NULL
+            AND match_result ->> 'match_status' = 'no_match'
+    ) AS total_unmatched_classification,
+    COUNT(*) FILTER (
+        WHERE
+            classification_result ->> 'classification' != 'N/A'
+            AND sheet_updated_at IS NULL
+            AND match_result ->> 'match_status' = 'no_match'
+            AND updated_at >= b.today_start
+            AND updated_at < b.period_end
+    ) AS total_unmatched_classification_today,
+    COUNT(*) FILTER (
+        WHERE
+            classification_result ->> 'classification' != 'N/A'
+            AND sheet_updated_at IS NULL
+            AND match_result ->> 'match_status' = 'no_match'
+            AND updated_at >= b.yesterday_start
+            AND updated_at < b.today_start
+    ) AS total_unmatched_classification_yesterday
 FROM
     ghostbuster.email_processing
     CROSS JOIN bounds b;
