@@ -39,6 +39,9 @@ export type OverviewMetrics = {
     total_true_classification: number;
     total_true_classification_today: number;
     total_true_classification_yesterday: number;
+    total_unmatched_classification: number;
+    total_unmatched_classification_today: number;
+    total_unmatched_classification_yesterday: number;
     last_sender: string | null;
     last_updated_at: string | null;
     last_classified_sender: string | null;
