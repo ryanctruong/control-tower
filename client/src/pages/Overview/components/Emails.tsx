@@ -17,6 +17,13 @@ const timeAgo = (timestamp: string | null | undefined) => {
     return formatter.format(-Math.floor(seconds / 86400), "day");
 };
 
+const classificationColors: Partial<Record<string, string>> = {
+    "Rejected": "text-red-500",
+    "Interview": "text-blue-500",
+    "Recruiter Screen": "text-yellow-200",
+    "Offer": "text-green-500"
+}
+
 const Emails = ({ data, sections }: OverviewProps) => {
     const metrics = [
         { label: "Total emails", icon: Mail, current: data.total_emails_today, previous: data.total_emails_yesterday },
@@ -25,7 +32,13 @@ const Emails = ({ data, sections }: OverviewProps) => {
         { label: "Skipped emails", icon: SkipForward, current: data.total_skipped_today, previous: data.total_skipped_yesterday },
     ];
     const activities = [
-        { label: "Last classified", detail: [data.last_classified_sender, data.last_classification].filter(Boolean).join(" · ") || "No classification yet", timestamp: data.last_classified_updated_at, icon: CheckCheck },
+        { label: "Last classified", detail: data.last_classified_sender || data.last_classification ? (
+            <>
+                {data.last_classified_sender}
+                {data.last_classified_sender && data.last_classification && " · "}
+                {data.last_classification && <span className={`${classificationColors[data.last_classification]} font-semibold`}>{data.last_classification}</span>}
+            </>
+        ) : "No classification yet", timestamp: data.last_classified_updated_at, icon: CheckCheck },
         { label: "Last sender", detail: data.last_sender ?? "No sender yet", timestamp: data.last_updated_at, icon: MailOpen },
     ];
 
